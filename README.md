@@ -17,7 +17,7 @@ https://github.com/anpage/umskt-rs.
 
 ## Using
 1. Download the application.
-2. Extract the file from an archive.
+2. Extract file from an archive.
 3. Double-click umsktgui.exe.
 4. That's it. You're done. 🎉
 
@@ -27,7 +27,7 @@ https://github.com/anpage/umskt-rs.
 
 This project is licensed under the GPL-3.0 License. See the LICENSE file for more information.
 
-# Creditz
+## Creditz
 https://github.com/UMSKT/UMSKT
 https://github.com/anpage/umskt-rs
 
