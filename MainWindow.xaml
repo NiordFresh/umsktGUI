@@ -1,0 +1,113 @@
+﻿<Window x:Class="umsktgui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="      "
+        Height="330" Width="520"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="#101010"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="setter.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid x:Name="MainGrid">
+        <!-- 1. Kontenery z kontrolkami GUI (wyższy ZIndex) -->
+        <Border x:Name="MainBorder" 
+                Background="Transparent"
+                Panel.ZIndex="2">
+
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <CheckBox x:Name="AdvancedCheckBox" Content="Advanced" Foreground="#888888" VerticalAlignment="Center" Margin="10,0,10,0" Checked="AdvancedCheckBox_Checked" Unchecked="AdvancedCheckBox_Unchecked"/>
+                    <CheckBox x:Name="AdvancedCheckBox2" Content="Music" Foreground="#888888" VerticalAlignment="Center" Margin="10,0,320,0" IsChecked="True" Checked="music_Checked" Unchecked="music_Unchecked"/>
+                    <Button Content="X"
+                            Width="40"
+                            Height="20"
+                            Style="{StaticResource CloseButtonStyle}"
+                            Click="CloseButton_Click"/>
+                </StackPanel>
+
+                <StackPanel Margin="20">
+                    <MediaElement x:Name="LogoMedia"
+                                  Height="150"
+                                  Margin="0,0,0,0"
+                                  HorizontalAlignment="Center"
+                                  LoadedBehavior="Manual"
+                                  UnloadedBehavior="Stop"
+                                  Stretch="Uniform"
+                                  IsMuted="True"/>
+
+                    <TextBlock Text="Product:" Style="{StaticResource FieldLabel}"/>
+
+                    <ComboBox x:Name="ChannelComboBox"
+                              Margin="0,0,0,10"
+                              SelectedIndex="0"
+                              Style="{StaticResource DarkComboBox}"
+                              ItemContainerStyle="{StaticResource DarkComboBoxItem}"
+                              SelectionChanged="ChannelComboBox_SelectionChanged"/>
+
+                    <Grid x:Name="AdvancedPanel" Margin="0,0,0,10" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="4"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="BINK ID" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="BinkIdBox" Grid.Row="2" Grid.Column="0" Style="{StaticResource DarkTextBox}"/>
+                        <TextBlock x:Name="BinkHintText" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3"
+                                   Foreground="#555555" FontSize="10" Margin="0,2,0,0" TextWrapping="Wrap"/>
+
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Channel ID" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="ChannelIdBox" Grid.Row="2" Grid.Column="2" Style="{StaticResource DarkTextBox}"/>
+
+                        <TextBlock Grid.Row="0" Grid.Column="4" Text="Sequence" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="SequenceBox" Grid.Row="2" Grid.Column="4" Style="{StaticResource DarkTextBox}"/>
+
+                        <TextBlock Grid.Row="0" Grid.Column="6" Text="Upgrade" Style="{StaticResource FieldLabel}"/>
+                        <CheckBox x:Name="UpgradeCheckBox" Grid.Row="2" Grid.Column="6"
+                                  Foreground="#EEEEEE" VerticalAlignment="Center" Margin="0,0,0,2"/>
+                    </Grid>
+
+                    <Button x:Name="GenerateButton"
+                            Content="Generate!"
+                            Height="35"
+                            Click="GenerateButton_Click"
+                            Margin="0,0,0,10"
+                            Style="{StaticResource DarkButtonStyle}"/>
+
+                    <TextBox x:Name="ResultTextBox"
+                             IsReadOnly="True"
+                             Background="#0A0A0A"
+                             Foreground="#00FF00"
+                             BorderBrush="#333333"
+                             BorderThickness="1"
+                             FontFamily="Consolas"
+                             FontSize="14"
+                             TextWrapping="Wrap"
+                             Height="30"
+                             VerticalScrollBarVisibility="Auto"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+
+    </Grid>
+</Window>
