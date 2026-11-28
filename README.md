@@ -1,12 +1,12 @@
 <img width="1300" height="600" alt="umskt" src="https://github.com/user-attachments/assets/6660cb7b-5fe4-4588-bb3a-1fa9a9503a38" />
 
+Graphical overlay for a tool developed by the UMSKT team for testing various variants of activation keys for products from the Windows 9X era The project uses a proprietary fork of the UMSKT port project to rust to minimise the output file size 
+https://github.com/anpage/umskt-rs.
+
 ## Requirements 
 - Windows 10 1809+
 - .NET Framework 4.8
 - Visual Studio 2022 (source)
-
-Graphical overlay for a tool developed by the UMSKT team for testing various variants of activation keys for products from the Windows 9X era The project uses a proprietary fork of the UMSKT port project to rust to minimise the output file size 
-https://github.com/anpage/umskt-rs.
 
 ## Features
 - User-Friendly Interface: Simple, intuitive navigation designed to make the application easy to use.
