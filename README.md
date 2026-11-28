@@ -17,7 +17,7 @@ https://github.com/anpage/umskt-rs.
 
 ## Using
 1. Download the application.
-2. Extract the files from an archive.
+2. Extract the file from an archive.
 3. Double-click umsktgui.exe.
 4. That's it. You're done. 🎉
 
